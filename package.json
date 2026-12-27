@@ -1,0 +1,1 @@
+{"description":"Prototype improvement for cynbit.in: Project Estimator & Smart Lead Qualifier (vanilla HTML/CSS/JS + Vercel serverless functions).","engines":{"node":">=18"},"name":"cynbit-website-improvement","private":true,"scripts":{"dev":"npx vercel dev","start":"npx serve .","test":"node --test"},"type":"module","version":"1.0.0"}

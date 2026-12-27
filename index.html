@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cynbit — Project Estimator &amp; Smart Lead Qualifier (Prototype)</title>
+  <meta name="description" content="Prototype improvement for cynbit.in: get a transparent cost and timeline range for AI automation, custom software, SaaS, cloud and marketing projects before contacting Cynbit.">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#estimator">Skip to estimator</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <p class="brand" aria-label="Cynbit">Cyn<span>bit</span></p>
+      <nav aria-label="Primary">
+        <a href="#services">Services</a>
+        <a href="#estimator">Estimator</a>
+        <a href="#why">Why Cynbit</a>
+        <a class="nav-cta" href="#lead">Talk to us</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <p class="eyebrow">AI automation · Custom software · SaaS · Cloud · Marketing &amp; SEO — Jaipur, India</p>
+      <h1>Know your project's cost &amp; timeline <em>before</em> the first call.</h1>
+      <p class="lede">
+        Cynbit builds AI automation and custom software for growing businesses. Today, visitors
+        must contact the team blindly to learn even a rough budget. This prototype fixes that:
+        answer four short questions and get a transparent range, a recommended stack, and a
+        qualified next step — in under a minute.
+      </p>
+      <p class="hero-actions">
+        <a class="btn btn-primary" href="#estimator">Estimate my project</a>
+        <a class="btn btn-ghost" href="#services">Explore services</a>
+      </p>
+      <ul class="hero-points">
+        <li>Transparent line-item breakdown</li>
+        <li>No email required to see the range</li>
+        <li>Budget-fit guidance, incl. MVP phasing</li>
+      </ul>
+    </section>
+
+    <section id="services" class="wrap section" aria-labelledby="services-h">
+      <h2 id="services-h">What Cynbit builds</h2>
+      <div class="cards">
+        <article><h3>AI Automation</h3><p>Agents, chatbots and workflow automation that remove repetitive manual work.</p></article>
+        <article><h3>Custom Software &amp; SaaS</h3><p>Web apps and SaaS MVPs designed around your process, not a template.</p></article>
+        <article><h3>Cloud &amp; Integrations</h3><p>CRM, ERP, WhatsApp and cloud integrations that connect your existing tools.</p></article>
+        <article><h3>Marketing &amp; SEO</h3><p>Websites and growth work, including the BitElevate internship programme for early talent.</p></article>
+      </div>
+    </section>
+
+    <section id="estimator" class="wrap section" aria-labelledby="estimator-h">
+      <h2 id="estimator-h">Project Estimator &amp; Smart Lead Qualifier</h2>
+      <p class="section-lede">Four steps. The estimate updates from the same logic that powers <code>POST /api/estimate</code>.</p>
+
+      <div class="estimator-grid">
+        <form id="estimator-form" novalidate>
+          <ol class="steps" aria-label="Estimator progress">
+            <li data-step-dot="1" aria-current="step">1. Project</li>
+            <li data-step-dot="2">2. Features</li>
+            <li data-step-dot="3">3. Integrations</li>
+            <li data-step-dot="4">4. Timeline &amp; budget</li>
+          </ol>
+
+          <fieldset data-step="1">
+            <legend>What are you building?</legend>
+            <div id="project-types" class="option-grid"></div>
+            <p class="field-error" id="err-projectType" role="alert"></p>
+          </fieldset>
+
+          <fieldset data-step="2" hidden>
+            <legend>Which features do you need?</legend>
+            <div id="features" class="option-grid"></div>
+          </fieldset>
+
+          <fieldset data-step="3" hidden>
+            <legend>Integrations &amp; company size</legend>
+            <div id="integrations" class="option-grid"></div>
+            <label class="field">Company size
+              <select id="companySize" name="companySize">
+                <option value="1-10">1-10 people</option>
+                <option value="11-50" selected>11-50 people</option>
+                <option value="51-200">51-200 people</option>
+                <option value="200+">200+ people</option>
+              </select>
+            </label>
+          </fieldset>
+
+          <fieldset data-step="4" hidden>
+            <legend>Timeline &amp; budget</legend>
+            <div id="urgency" class="option-grid"></div>
+            <p class="field-error" id="err-urgency" role="alert"></p>
+            <label class="field">Budget range
+              <select id="budgetRange" name="budgetRange">
+                <option value="unsure" selected>Not sure yet</option>
+                <option value="under-2">Under ₹2 lakh</option>
+                <option value="2-5">₹2-5 lakh</option>
+                <option value="5-10">₹5-10 lakh</option>
+                <option value="10-25">₹10-25 lakh</option>
+                <option value="25-plus">₹25 lakh+</option>
+              </select>
+            </label>
+          </fieldset>
+
+          <div class="form-nav">
+            <button type="button" id="back-btn" class="btn btn-ghost" hidden>Back</button>
+            <button type="button" id="next-btn" class="btn btn-primary">Continue</button>
+            <button type="submit" id="estimate-btn" class="btn btn-primary" hidden>See my estimate</button>
+          </div>
+        </form>
+
+        <aside class="result" aria-labelledby="result-h">
+          <h3 id="result-h">Your estimate</h3>
+          <div id="result-body" aria-live="polite">
+            <p class="muted">Complete the steps and your transparent range will appear here — cost, timeline, complexity, recommended stack and team.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="lead" class="wrap section" aria-labelledby="lead-h">
+      <h2 id="lead-h">Get a fixed-scope proposal</h2>
+      <p class="section-lede">Send the estimate with your details. You will get a reference ID instantly; in production this creates a CRM lead (see the technical report).</p>
+      <form id="lead-form" class="lead-form" novalidate>
+        <label class="field">Full name *
+          <input name="name" autocomplete="name" required maxlength="80">
+          <span class="field-error" data-error-for="name"></span>
+        </label>
+        <label class="field">Work email *
+          <input name="email" type="email" autocomplete="email" required>
+          <span class="field-error" data-error-for="email"></span>
+        </label>
+        <label class="field">Phone (optional)
+          <input name="phone" type="tel" autocomplete="tel" placeholder="+91 …">
+          <span class="field-error" data-error-for="phone"></span>
+        </label>
+        <label class="field">Company
+          <input name="company" autocomplete="organization" maxlength="120">
+          <span class="field-error" data-error-for="company"></span>
+        </label>
+        <label class="field field-wide">What should we know?
+          <textarea name="message" rows="4" maxlength="2000" placeholder="Goals, existing tools, deadline…"></textarea>
+          <span class="field-error" data-error-for="message"></span>
+        </label>
+        <!-- Honeypot: hidden from humans, bots fill it and are rejected server-side. -->
+        <label class="honeypot" aria-hidden="true">Website
+          <input name="website" tabindex="-1" autocomplete="off">
+        </label>
+        <div class="field-wide">
+          <button type="submit" class="btn btn-primary">Request proposal</button>
+          <p id="lead-status" aria-live="polite"></p>
+        </div>
+      </form>
+    </section>
+
+    <section id="why" class="wrap section" aria-labelledby="why-h">
+      <h2 id="why-h">Why this improvement matters</h2>
+      <div class="cards">
+        <article><h3>For visitors</h3><p>No blind contact form: budget and timeline clarity before sharing personal details.</p></article>
+        <article><h3>For Cynbit sales</h3><p>Every lead arrives pre-qualified with scope, budget fit and complexity — triage in seconds.</p></article>
+        <article><h3>For trust</h3><p>A line-item breakdown signals honest pricing, matching the testimonials-led trust on cynbit.in.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Prototype by Shruti Yadav — Full Stack Developer Intern assignment. Not affiliated with or endorsed by Cynbit; estimates are indicative only.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
